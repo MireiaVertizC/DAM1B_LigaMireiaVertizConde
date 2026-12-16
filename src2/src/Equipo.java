@@ -60,6 +60,8 @@ public class Equipo {
                     listaJugadores[j] = listaJugadores[j+1];
                 }
                 listaJugadores[NUM_MAX_JUGADORES-1] = null;
+            } else if (listaJugadores[i] == null) {
+                System.out.println("Jugador no encontrado");
             }
         }
     }
