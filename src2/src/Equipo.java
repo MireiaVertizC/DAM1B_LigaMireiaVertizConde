@@ -8,7 +8,7 @@ public class Equipo {
     public Equipo(String ciudad, String nombre) {
         this.ciudad = ciudad;
         this.nombre = nombre;
-        this.listaJugadores = new Jugador[22];
+        this.listaJugadores = new Jugador[NUM_MAX_JUGADORES];
     }
 
     public String getCiudad() {
@@ -25,8 +25,8 @@ public class Equipo {
 
     public int getNumJugadores(){
         for (int i=0;i<listaJugadores.length; i++){
-            if(listaJugadores[i]==null){
-                return i+1;
+            if(listaJugadores[i] == null){
+                return i;
             }
         }
         return NUM_MAX_JUGADORES;
@@ -34,9 +34,11 @@ public class Equipo {
 
     public void mostrarListaJugadores(){
         for(Jugador jugador: listaJugadores){
-            System.out.println(jugador.getNombre()+
-                    jugador.getPosicion()+ jugador.getEdad()+
-                    jugador.getNacionalidad()+jugador.isLesionado());
+            if(jugador != null){
+                System.out.println(jugador.getNombre()+
+                        jugador.getPosicion()+ jugador.getEdad()+
+                        jugador.getNacionalidad()+jugador.isLesionado());
+            }
         }
     }
 
@@ -51,7 +53,7 @@ public class Equipo {
 
     public void venderJugador(String nombreJugador){
         //int indice = getNumJugadores();
-        for(int i = 0; i< listaJugadores.length;i++){
+        for(int i = 0; i < listaJugadores.length;i++){
             if(listaJugadores[i].getNombre().equalsIgnoreCase(nombreJugador)){
                 listaJugadores[i] = null;
                 for(int j = i; j< listaJugadores.length-1; j++){
